@@ -3,6 +3,7 @@ import type { Bloc } from '../../lib/content';
 import { typo, lien, getSessions } from '../../lib/content';
 import Icone from '../Icone.astro';
 import googleData from '../../data/avis-google.json';
+import AvisGoogleItem from './AvisGoogleItem.astro';
 
 type Props = Extract<Bloc, { discriminant: 'avisSessions' }>['value'];
 const {
@@ -33,12 +34,7 @@ const googleAffiches = (
       )
     : []
 )
-  .slice(0, avisGoogleNombre ?? undefined)
-  .map((a) => ({
-    citation: a.texte.length > 280 ? a.texte.slice(0, a.texte.lastIndexOf(' ', 280)) + '…' : a.texte,
-    auteur: `${a.auteur} · avis Google`,
-    icone: 'entreprise',
-  }));
+  .slice(0, avisGoogleNombre ?? undefined);
 const tousAvis = [...avis, ...googleAffiches];
 const sessions = await getSessions(nombreSessions ?? 4);
 
@@ -84,7 +80,7 @@ const etoilesPleines = Number.isFinite(valeurNote) ? Math.round(valeurNote) : 0;
         tousAvis.length > 0 && (
           <div class="carrousel" data-carrousel>
             <ul class="carrousel__piste" role="list" data-piste tabindex="0" aria-label="Avis clients">
-              {tousAvis.map((a) => (
+              {avis.map((a) => (
                 <li class="avis__carte">
                   <figure>
                     <Icone nom="citation" taille={22} class="avis__guillemet" />
@@ -97,6 +93,9 @@ const etoilesPleines = Number.isFinite(valeurNote) ? Math.round(valeurNote) : 0;
                     </figcaption>
                   </figure>
                 </li>
+              ))}
+              {googleAffiches.map((a) => (
+                <AvisGoogleItem {...a} lien={lienAvis} classeLi="avis__carte avis__carte--google" />
               ))}
             </ul>
             {tousAvis.length > 2 && (

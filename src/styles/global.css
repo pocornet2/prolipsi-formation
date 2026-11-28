@@ -3980,3 +3980,12 @@ address {
   color: #666;
   font-size: 0.9rem;
 }
+
+/* Avis Google dans le carrousel d'accueil : même carte que sur les pages formation */
+.avis__carte--google {
+  display: flex;
+}
+
+.avis__carte--google .avis-carte {
+  height: 100%;
+}

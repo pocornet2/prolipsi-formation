@@ -9,8 +9,9 @@ interface Props {
   date?: string;
   photo?: string;
   lien: string;
+  classeLi?: string;
 }
-const { auteur, note, texte, quand, date = '', photo = '', lien } = Astro.props;
+const { auteur, note, texte, quand, date = '', photo = '', lien, classeLi } = Astro.props;
 // Date absolue si Google la fournit, sinon formulation relative (« il y a 2 mois »).
 const dateAffichee = date
   ? new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -21,7 +22,7 @@ const etoiles = Math.max(0, Math.min(5, Math.round(note ?? 5)));
 const LONG = texte.length > 170;
 ---
 
-<li>
+<li class={classeLi || undefined}>
   <article class="avis-carte">
     <header class="avis-carte__tete">
       {
