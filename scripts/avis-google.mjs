@@ -44,6 +44,8 @@ try {
         note: a.rating ?? null,
         texte: a.text?.text ?? a.originalText?.text ?? '',
         quand: a.relativePublishTimeDescription ?? '',
+        date: a.publishTime ?? '',
+        photo: a.authorAttribution?.photoUri ?? '',
       })),
   };
 

@@ -1,37 +1,48 @@
 ---
 import { typo } from '../../lib/content';
-import Icone from '../Icone.astro';
 
 interface Props {
   auteur: string;
   note: number | null;
   texte: string;
   quand: string;
+  date?: string;
+  photo?: string;
   lien: string;
 }
-const { auteur, note, texte, quand, lien } = Astro.props;
-// Avis trop long : extrait coupé à un mot, avec renvoi vers la fiche Google.
-const LIMITE = 280;
-const long = texte.length > LIMITE;
-const extrait = long ? texte.slice(0, texte.lastIndexOf(' ', LIMITE)) + '…' : texte;
+const { auteur, note, texte, quand, date = '', photo = '', lien } = Astro.props;
+// Date absolue si Google la fournit, sinon formulation relative (« il y a 2 mois »).
+const dateAffichee = date
+  ? new Date(date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+  : quand;
+const initiale = auteur.trim().charAt(0).toUpperCase();
+const etoiles = Math.max(0, Math.min(5, Math.round(note ?? 5)));
+// Au-delà de cette longueur, le texte est tronqué à 4 lignes et un lien « Lire la suite » est affiché.
+const LONG = texte.length > 170;
 ---
 
 <li>
-  <figure class="temoignage">
-    <Icone nom="citation" taille={28} class="temoignage__guillemet" />
-    <blockquote>
-      <p>
-        {typo(extrait)}
-        {long && lien && <> <a href={lien} rel="noopener" target="_blank">Lire la suite sur Google</a></>}
-      </p>
-    </blockquote>
-    <figcaption>
-      <strong>{auteur}</strong>
-      <span>
-        {note ? `${note}/5 · ` : ''}
-        {quand ? `${quand} · ` : ''}
-        {lien ? <a href={lien} rel="noopener" target="_blank">Voir sur Google</a> : 'Avis Google'}
-      </span>
-    </figcaption>
-  </figure>
+  <article class="avis-carte">
+    <header class="avis-carte__tete">
+      {
+        photo ? (
+          <img class="avis-carte__photo" src={photo} alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" />
+        ) : (
+          <span class="avis-carte__photo avis-carte__photo--initiale" aria-hidden="true">{initiale}</span>
+        )
+      }
+      <div class="avis-carte__auteur">
+        <strong>{auteur}</strong>
+        <span>{dateAffichee}</span>
+      </div>
+      <span class="avis-carte__source">Google</span>
+    </header>
+    <p class="avis-carte__etoiles" aria-label={`${etoiles} sur 5`}>
+      {Array.from({ length: 5 }, (_, i) => <span class:list={['avis-carte__etoile', i < etoiles && 'is-pleine']}>★</span>)}
+    </p>
+    <p class="avis-carte__texte">{typo(texte)}</p>
+    {LONG && lien && (
+      <a class="avis-carte__suite" href={lien} rel="noopener" target="_blank">Lire la suite</a>
+    )}
+  </article>
 </li>
