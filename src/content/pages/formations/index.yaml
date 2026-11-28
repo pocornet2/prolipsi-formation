@@ -153,13 +153,7 @@ blocs:
       avisGoogleEnPremier: false
       avisGoogleNoteMin: 4
       avisGoogleDefilement: true
-      items:
-        - citation: 'Test '
-          auteur: Truc
-          contexte: 'machin '
-        - citation: Bidule
-          auteur: 'truc '
-          contexte: Chose
+      items: []
   - discriminant: faq
     value:
       titre: Vos questions sur nos formations
