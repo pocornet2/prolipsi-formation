@@ -3,8 +3,7 @@ seo:
   titre: Conseil en prévention incendie et DUERP
   description: >-
     Commission de sécurité, notice incendie et accessibilité, DUERP : un
-    accompagnement en prévention pour votre établissement à La Baule et
-    Saint-Nazaire.
+    accompagnement en prévention pour votre établissement.
   noindex: false
 blocs:
   - discriminant: hero
@@ -186,6 +185,9 @@ blocs:
     value:
       titre: Ce que disent nos clients
       style: guillemets
+      avisGoogle: false
+      avisGoogleEnPremier: false
+      avisGoogleDefilement: false
       items:
         - contexte: Audit de sécurité incendie
         - contexte: Accompagnement DUERP
