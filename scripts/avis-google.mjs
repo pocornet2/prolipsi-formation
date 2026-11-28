@@ -3,7 +3,7 @@
 //   GOOGLE_PLACES_API_KEY : clé API Google Cloud (API Places activée)
 // Sans ces variables, ou en cas d'erreur, le fichier précédent est conservé
 // et le build continue : le site ne doit jamais échouer à cause des avis.
-import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 
 const FICHIER = 'src/data/avis-google.json';

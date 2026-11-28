@@ -1,0 +1,242 @@
+[
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2026-11-30",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 3,
+    "lien": "/formations/sst/"
+  },
+  {
+    "titre": "MAC SST (maintien et actualisation des compétences)",
+    "date": "2026-12-16",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 3,
+    "lien": "/formations/mac-sst/"
+  },
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2027-01-11",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": "/formations/sst/"
+  },
+  {
+    "titre": "MAC SST (maintien et actualisation des compétences)",
+    "date": "2027-01-14",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 6,
+    "lien": "/formations/mac-sst/"
+  },
+  {
+    "titre": "Premier témoin incendie",
+    "date": "2027-01-21",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/premier-temoin-incendie/"
+  },
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2027-02-01",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": "/formations/sst/"
+  },
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2027-02-08",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": "/formations/sst/"
+  },
+  {
+    "titre": "Formation EPI Spécifique Feux de Végétaux",
+    "date": "2027-02-10",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": ""
+  },
+  {
+    "titre": "MAC SST (maintien et actualisation des compétences)",
+    "date": "2027-02-11",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": "/formations/mac-sst/"
+  },
+  {
+    "titre": "MAC SST (maintien et actualisation des compétences)",
+    "date": "2027-02-12",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": "/formations/mac-sst/"
+  },
+  {
+    "titre": "MAC SST (maintien et actualisation des compétences)",
+    "date": "2027-02-18",
+    "lieu": "Saint-Nazaire",
+    "places": "dernieres",
+    "placesRestantes": 1,
+    "lien": "/formations/mac-sst/"
+  },
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2027-02-22",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/sst/"
+  },
+  {
+    "titre": "EPI Risques Spécifiques Feux d'Espaces Libres",
+    "date": "2027-03-09",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": ""
+  },
+  {
+    "titre": "EPI Risques Spécifiques Feux d'Espaces Libres",
+    "date": "2027-03-10",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": ""
+  },
+  {
+    "titre": "EPI Risques Spécifiques Feux d'Espaces Libres",
+    "date": "2027-03-11",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": ""
+  },
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2027-03-15",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": "/formations/sst/"
+  },
+  {
+    "titre": "Premier témoin incendie",
+    "date": "2027-03-17",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/premier-temoin-incendie/"
+  },
+  {
+    "titre": "EPI Spécifique Feux de Végétaux",
+    "date": "2027-03-18",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": ""
+  },
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2027-03-18",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/sst/"
+  },
+  {
+    "titre": "MAC SST (maintien et actualisation des compétences)",
+    "date": "2027-03-22",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/mac-sst/"
+  },
+  {
+    "titre": "MAC SST (maintien et actualisation des compétences)",
+    "date": "2027-04-16",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/mac-sst/"
+  },
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2027-05-13",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/sst/"
+  },
+  {
+    "titre": "Premier témoin incendie",
+    "date": "2027-05-21",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/premier-temoin-incendie/"
+  },
+  {
+    "titre": "MAC SST (maintien et actualisation des compétences)",
+    "date": "2027-05-24",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/mac-sst/"
+  },
+  {
+    "titre": "Équipier de première intervention et d’évacuation",
+    "date": "2027-06-08",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": "/formations/equipier-premiere-intervention/"
+  },
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2027-06-15",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/sst/"
+  },
+  {
+    "titre": "Équipier de première intervention et d’évacuation",
+    "date": "2027-06-23",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 9,
+    "lien": "/formations/equipier-premiere-intervention/"
+  },
+  {
+    "titre": "MAC SST (maintien et actualisation des compétences)",
+    "date": "2027-06-30",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/mac-sst/"
+  },
+  {
+    "titre": "Premier témoin incendie",
+    "date": "2027-07-05",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/premier-temoin-incendie/"
+  },
+  {
+    "titre": "Sauveteur Secouriste du Travail (SST) initial",
+    "date": "2027-07-08",
+    "lieu": "Saint-Nazaire",
+    "places": "disponibles",
+    "placesRestantes": 10,
+    "lien": "/formations/sst/"
+  }
+]

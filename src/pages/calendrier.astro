@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import EntetePage from '../components/EntetePage.astro';
 import Icone from '../components/Icone.astro';
-import { getSessions, lien } from '../lib/content';
+import { getSessions, lien, libellePlaces } from '../lib/content';
+
+const CATALOGUE = 'https://prolipsi.catalogueformpro.com/';
 
 const sessions = await getSessions();
 const PLACES: Record<string, string> = {
@@ -62,16 +64,28 @@ const evenements = sessions.map(({ entry }) => ({
                         {entry.lieu}
                       </span>
                     </span>
-                    <span class:list={['session__places', `session__places--${entry.places}`]}>{PLACES[entry.places]}</span>
+                    <span class:list={['session__places', `session__places--${entry.places}`]}>{libellePlaces(entry)}</span>
                   </>
                 );
-                return <li class="session">{entry.lien ? <a href={lien(entry.lien)} class="session__lien">{corps}</a> : corps}</li>;
+                // Session avec fiche : lien vers la fiche ; sans fiche : lien vers le catalogue complet.
+                return (
+                  <li class="session">
+                    {entry.lien ? (
+                      <a href={lien(entry.lien)} class="session__lien">{corps}</a>
+                    ) : (
+                      <a href={CATALOGUE} class="session__lien" rel="noopener" target="_blank">{corps}</a>
+                    )}
+                  </li>
+                );
               })}
             </ol>
           </section>
         ))
       }
-      <p class="boutons"><a class="btn btn--principal" href="/contact/">S’inscrire ou demander un devis</a></p>
+      <p class="boutons">
+        <a class="btn btn--principal" href="/contact/">S’inscrire ou demander un devis</a>
+        <a class="btn btn--contour" href={CATALOGUE} rel="noopener" target="_blank">Voir le catalogue complet</a>
+      </p>
     </div>
   </section>
 </Base>

@@ -1,6 +1,6 @@
 ---
 import type { Bloc } from '../../lib/content';
-import { typo, lien, getSessions } from '../../lib/content';
+import { typo, lien, getSessions, libellePlaces, avisGoogle as avisGoogleData } from '../../lib/content';
 import Icone from '../Icone.astro';
 import googleData from '../../data/avis-google.json';
 import AvisGoogleItem from './AvisGoogleItem.astro';
@@ -43,11 +43,6 @@ const jour = (iso: string) => Number(iso.slice(8, 10));
 const mois = (iso: string) => MOIS[Number(iso.slice(5, 7)) - 1];
 const dateLongue = (iso: string) =>
   new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${iso}T12:00:00`));
-const PLACES: Record<string, string> = {
-  disponibles: 'Places disponibles',
-  dernieres: 'Dernières places',
-  complet: 'Complet',
-};
 const valeurNote = Number((note ?? '').replace(',', '.'));
 const etoilesPleines = Number.isFinite(valeurNote) ? Math.round(valeurNote) : 0;
 ---
@@ -151,7 +146,7 @@ const etoilesPleines = Number.isFinite(valeurNote) ? Math.round(valeurNote) : 0;
                     </span>
                   )}
                 </span>
-                <span class:list={['session__places', `session__places--${entry.places}`]}>{PLACES[entry.places] ?? ''}</span>
+                <span class:list={['session__places', `session__places--${entry.places}`]}>{libellePlaces(entry)}</span>
               </>
             );
             return <li class="session">{entry.lien ? <a href={lien(entry.lien)} class="session__lien">{corps}</a> : corps}</li>;

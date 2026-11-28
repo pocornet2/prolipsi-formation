@@ -750,7 +750,7 @@ export default config({
     brand: { name: 'Espace de gestion' },
     navigation: {
       'Pages': ['accueil', 'pages', 'actualites'],
-      'Formations': ['formations', 'sessions'],
+      'Formations': ['formations'],
       'Réglages': ['reglages', 'navigation'],
     },
   },
@@ -983,28 +983,6 @@ export default config({
       },
     }),
 
-    sessions: collection({
-      label: 'Sessions de formation',
-      slugField: 'titre',
-      path: 'src/content/sessions/*',
-      format: { data: 'yaml' },
-      columns: ['titre', 'date', 'lieu'],
-      schema: {
-        titre: fields.slug({ name: { label: 'Intitulé de la formation' } }),
-        date: fields.date({ label: 'Date', validation: { isRequired: true } }),
-        lieu: fields.text({ label: 'Lieu', defaultValue: 'La Baule' }),
-        places: fields.select({
-          label: 'Disponibilité',
-          options: [
-            { label: 'Places disponibles', value: 'disponibles' },
-            { label: 'Dernières places', value: 'dernieres' },
-            { label: 'Complet', value: 'complet' },
-          ],
-          defaultValue: 'disponibles',
-        }),
-        lien: fields.text({ label: 'Lien vers la formation (facultatif)', description: 'Ex. /formations/sst/' }),
-      },
-    }),
 
     actualites: collection({
       label: 'Actualités',

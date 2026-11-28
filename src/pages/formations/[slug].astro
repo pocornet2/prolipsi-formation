@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Icone from '../../components/Icone.astro';
 import CarteFormation from '../../components/CarteFormation.astro';
 import Contact from '../../components/blocks/Contact.astro';
-import { getFormations, getSessions, getReglages, typo, formatDate, CATEGORIES_FORMATION } from '../../lib/content';
+import { getFormations, getSessions, getReglages, typo, formatDate, libellePlaces, CATEGORIES_FORMATION } from '../../lib/content';
 import { renderMarkdoc } from '../../lib/markdoc';
 
 export const getStaticPaths = (async () => {
@@ -131,8 +131,7 @@ const infos = [
                     <Icone nom="calendrier" taille={18} />
                     <span>
                       <strong>{formatDate(entry.date)}</strong> · {entry.lieu}
-                      {entry.places === 'dernieres' && <em> · dernières places</em>}
-                      {entry.places === 'complet' && <em> · complet</em>}
+                      <em> · {libellePlaces(entry)}</em>
                     </span>
                   </li>
                 ))}

@@ -4,7 +4,7 @@
   "description": "Starter de site vitrine rapide : Astro + Keystatic",
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/avis-google.mjs",
+    "prebuild": "node scripts/import-sessions.mjs && node scripts/avis-google.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
@@ -23,7 +23,8 @@
     "@markdoc/markdoc": "^0.5.10",
     "astro": "^7.4.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "xlsx": "^0.18.5"
   },
   "type": "module",
   "private": true,
