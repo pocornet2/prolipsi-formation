@@ -337,6 +337,10 @@ const blocs = (dossier: string) =>
             ],
             defaultValue: 'bulle',
           }),
+          avisGoogle: fields.checkbox({
+            label: 'Ajouter les avis Google (récupérés automatiquement au déploiement)',
+            defaultValue: false,
+          }),
           items: fields.array(
             fields.object({
               citation: fields.text({ label: 'Avis', multiline: true }),

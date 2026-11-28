@@ -1,0 +1,51 @@
+// Récupère les avis Google de la fiche de l'entreprise pendant le build.
+// Variables (à définir dans Cloudflare, en « Secret » pour la clé) :
+//   GOOGLE_PLACES_API_KEY : clé API Google Cloud (API Places activée)
+//   GOOGLE_PLACE_ID       : identifiant de la fiche Google Business Profile
+// Sans ces variables, ou en cas d'erreur, le fichier précédent est conservé
+// et le build continue : le site ne doit jamais échouer à cause des avis.
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+
+const FICHIER = 'src/data/avis-google.json';
+const cle = process.env.GOOGLE_PLACES_API_KEY?.trim();
+const placeId = process.env.GOOGLE_PLACE_ID?.trim();
+
+if (!cle || !placeId) {
+  console.log('[avis-google] Variables absentes : avis Google non mis à jour.');
+  process.exit(0);
+}
+
+try {
+  const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=fr`;
+  const reponse = await fetch(url, {
+    headers: {
+      'X-Goog-Api-Key': cle,
+      'X-Goog-FieldMask': 'id,displayName,rating,userRatingCount,googleMapsUri,reviews',
+    },
+  });
+  if (!reponse.ok) throw new Error(`HTTP ${reponse.status} : ${(await reponse.text()).slice(0, 300)}`);
+  const fiche = await reponse.json();
+
+  const donnees = {
+    misAJourLe: new Date().toISOString().slice(0, 10),
+    note: fiche.rating ?? null,
+    nombre: fiche.userRatingCount ?? null,
+    lien: fiche.googleMapsUri ?? '',
+    avis: (fiche.reviews ?? [])
+      .filter((a) => a.text?.text || a.originalText?.text)
+      .map((a) => ({
+        auteur: a.authorAttribution?.displayName ?? 'Client Google',
+        note: a.rating ?? null,
+        texte: a.text?.text ?? a.originalText?.text ?? '',
+        quand: a.relativePublishTimeDescription ?? '',
+      })),
+  };
+
+  mkdirSync(dirname(FICHIER), { recursive: true });
+  writeFileSync(FICHIER, JSON.stringify(donnees, null, 2) + '\n');
+  console.log(`[avis-google] ${donnees.avis.length} avis enregistrés (note ${donnees.note}).`);
+} catch (erreur) {
+  console.warn(`[avis-google] Échec, avis précédents conservés : ${erreur.message}`);
+  if (!existsSync(FICHIER)) writeFileSync(FICHIER, JSON.stringify({ avis: [] }, null, 2) + '\n');
+}

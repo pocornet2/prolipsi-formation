@@ -2,8 +2,11 @@
 import type { Bloc } from '../../lib/content';
 import { typo } from '../../lib/content';
 import Icone from '../Icone.astro';
+import avisGoogleData from '../../data/avis-google.json';
 type Props = Extract<Bloc, { discriminant: 'temoignages' }>['value'];
-const { titre, style = 'bulle', items = [] } = Astro.props;
+const { titre, style = 'bulle', items = [], avisGoogle = false } = Astro.props;
+// Avis Google récupérés au build (scripts/avis-google.mjs), affichés après les avis saisis.
+const avisGoogleAffiches = avisGoogle ? (avisGoogleData.avis ?? []).filter((a) => a.texte) : [];
 // Un avis sans texte s'affiche comme un emplacement réservé (en attendant de vrais avis vérifiés).
 ---
 
@@ -40,6 +43,26 @@ const { titre, style = 'bulle', items = [] } = Astro.props;
             </li>
           ),
         )
+      }
+      {
+        avisGoogleAffiches.map((a) => (
+          <li>
+            <figure class="temoignage">
+              <Icone nom="citation" taille={28} class="temoignage__guillemet" />
+              <blockquote>
+                <p>{typo(a.texte)}</p>
+              </blockquote>
+              <figcaption>
+                <strong>{a.auteur}</strong>
+                <span>
+                  {a.note ? `${a.note}/5 · ` : ''}
+                  {a.quand ? `${a.quand} · ` : ''}
+                  {avisGoogleData.lien ? <a href={avisGoogleData.lien} rel="noopener" target="_blank">Voir sur Google</a> : 'Avis Google'}
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))
       }
     </ul>
   </div>

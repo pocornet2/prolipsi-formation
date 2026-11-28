@@ -4,6 +4,7 @@
   "description": "Starter de site vitrine rapide : Astro + Keystatic",
   "scripts": {
     "dev": "astro dev",
+    "prebuild": "node scripts/avis-google.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
