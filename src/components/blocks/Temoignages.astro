@@ -5,24 +5,42 @@ import Icone from '../Icone.astro';
 import AvisGoogleItem from './AvisGoogleItem.astro';
 import avisGoogleData from '../../data/avis-google.json';
 type Props = Extract<Bloc, { discriminant: 'temoignages' }>['value'];
-const { titre, style = 'bulle', items = [], avisGoogle = false, avisGoogleEnPremier = false, avisGoogleNoteMin, avisGoogleExclus } = Astro.props;
+const {
+  titre,
+  style = 'bulle',
+  items = [],
+  avisGoogle = false,
+  avisGoogleEnPremier = false,
+  avisGoogleNoteMin,
+  avisGoogleExclus,
+  avisGoogleNombre,
+  avisGoogleDefilement = false,
+} = Astro.props;
 // Avis Google récupérés au build (scripts/avis-google.mjs), filtrés selon les réglages du bloc.
 const exclus = (avisGoogleExclus ?? '').split('\n').map((l) => l.trim().toLowerCase()).filter(Boolean);
 const noteMin = avisGoogleNoteMin ?? 1;
-const avisGoogleAffiches = avisGoogle
-  ? (avisGoogleData.avis ?? []).filter(
-      (a) => a.texte && !exclus.includes(a.auteur.toLowerCase()) && (a.note ?? 5) >= noteMin,
-    )
-  : [];
+const avisGoogleAffiches = (
+  avisGoogle
+    ? (avisGoogleData.avis ?? []).filter(
+        (a) => a.texte && !exclus.includes(a.auteur.toLowerCase()) && (a.note ?? 5) >= noteMin,
+      )
+    : []
+).slice(0, avisGoogleNombre ?? undefined);
 const lienGoogle = avisGoogleData.lien ?? '';
+const defile = avisGoogleDefilement && avisGoogleAffiches.length > 0;
 // Un avis sans texte s'affiche comme un emplacement réservé (en attendant de vrais avis vérifiés).
 ---
 
 <section class="section section--serree section--temoignages">
   <div class="conteneur">
     {titre && <h2 class="section__titre section__titre--souligne">{typo(titre)}</h2>}
+    {defile && avisGoogleEnPremier && (
+      <ul class="avis-defile" data-defile tabindex="0" aria-label="Avis Google, défilement">
+        {avisGoogleAffiches.map((a) => <AvisGoogleItem {...a} lien={lienGoogle} />)}
+      </ul>
+    )}
     <ul class:list={['temoignages', `temoignages--${style}`]} role="list">
-      {avisGoogleEnPremier && avisGoogleAffiches.map((a) => <AvisGoogleItem {...a} lien={lienGoogle} />)}
+      {!defile && avisGoogleEnPremier && avisGoogleAffiches.map((a) => <AvisGoogleItem {...a} lien={lienGoogle} />)}
       {
         items.map((t) =>
           t.citation ? (
@@ -53,7 +71,40 @@ const lienGoogle = avisGoogleData.lien ?? '';
           ),
         )
       }
-      {!avisGoogleEnPremier && avisGoogleAffiches.map((a) => <AvisGoogleItem {...a} lien={lienGoogle} />)}
+      {!defile && !avisGoogleEnPremier && avisGoogleAffiches.map((a) => <AvisGoogleItem {...a} lien={lienGoogle} />)}
     </ul>
+    {defile && !avisGoogleEnPremier && (
+      <ul class="avis-defile" data-defile tabindex="0" aria-label="Avis Google, défilement">
+        {avisGoogleAffiches.map((a) => <AvisGoogleItem {...a} lien={lienGoogle} />)}
+      </ul>
+    )}
   </div>
 </section>
+
+{
+  defile && (
+    <script>
+      // Défilement automatique horizontal : pause au survol et au focus, désactivé si
+      // l'utilisateur préfère moins d'animations.
+      const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      document.querySelectorAll<HTMLElement>('[data-defile]').forEach((piste) => {
+        let enPause = false;
+        piste.addEventListener('mouseenter', () => (enPause = true));
+        piste.addEventListener('mouseleave', () => (enPause = false));
+        piste.addEventListener('focusin', () => (enPause = true));
+        piste.addEventListener('focusout', () => (enPause = false));
+        setInterval(() => {
+          if (enPause || reduit) return;
+          const carte = piste.querySelector('li');
+          if (!carte) return;
+          const espace = parseFloat(getComputedStyle(piste).columnGap) || 0;
+          if (piste.scrollLeft + piste.clientWidth >= piste.scrollWidth - 4) {
+            piste.scrollTo({ left: 0 });
+          } else {
+            piste.scrollBy({ left: carte.offsetWidth + espace });
+          }
+        }, 5000);
+      });
+    </script>
+  )
+}

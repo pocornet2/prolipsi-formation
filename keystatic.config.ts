@@ -350,6 +350,16 @@ const blocs = (dossier: string) =>
             description: 'Ex. 4 pour n’afficher que les avis 4 et 5 étoiles. Laisser vide pour tout afficher.',
             validation: { min: 1, max: 5 },
           }),
+          avisGoogleNombre: fields.integer({
+            label: 'Avis Google : nombre affichés',
+            description: 'Ex. 3. Laisser vide pour tous les afficher.',
+            validation: { min: 1, max: 5 },
+          }),
+          avisGoogleDefilement: fields.checkbox({
+            label: 'Avis Google : les afficher sur une ligne qui défile',
+            description: 'Défilement automatique (pause au survol). Décochée : liste verticale.',
+            defaultValue: false,
+          }),
           avisGoogleExclus: fields.text({
             label: 'Avis Google : auteurs à masquer',
             description: 'Un nom par ligne, tel qu’il apparaît sur Google.',
