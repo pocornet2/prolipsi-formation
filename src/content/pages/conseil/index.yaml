@@ -190,9 +190,7 @@ blocs:
       avisGoogleNoteMin: 4
       avisGoogleNombre: 5
       avisGoogleDefilement: true
-      items:
-        - contexte: Audit de sécurité incendie
-        - contexte: Accompagnement DUERP
+      items: []
   - discriminant: faq
     value:
       titre: Vos questions sur le conseil et la prévention
