@@ -125,22 +125,11 @@ blocs:
       note: '5'
       nombreAvis: Plus de 35 avis sur Google
       lienAvis: https://share.google/6dfc0p04pdbhFp0sn
-      avis:
-        - citation: >-
-            Formation SST très concrète et adaptée à notre activité. Formateur
-            pédagogue et à l’écoute. Je recommande Prolipsi !
-          auteur: Entreprise du secteur tertiaire
-          icone: entreprise
-        - citation: >-
-            Un excellent accompagnement pour notre mise en conformité ERP. Des
-            conseils clairs et un vrai suivi.
-          auteur: Établissement recevant du public (ERP)
-          icone: etablissement
-        - citation: >-
-            Exercice d’évacuation très bien préparé, nos équipes savent
-            maintenant exactement quoi faire.
-          auteur: Industrie, Saint-Nazaire
-          icone: entreprise
+      avis: []
+      noteGoogleAuto: true
+      avisGoogle: true
+      avisGoogleNombre: 4
+      avisGoogleNoteMin: 4
       titreSessions: Prochaines sessions de formation
       nombreSessions: 4
       lienCalendrier:
