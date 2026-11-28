@@ -1,0 +1,37 @@
+---
+import { typo } from '../../lib/content';
+import Icone from '../Icone.astro';
+
+interface Props {
+  auteur: string;
+  note: number | null;
+  texte: string;
+  quand: string;
+  lien: string;
+}
+const { auteur, note, texte, quand, lien } = Astro.props;
+// Avis trop long : extrait coupé à un mot, avec renvoi vers la fiche Google.
+const LIMITE = 280;
+const long = texte.length > LIMITE;
+const extrait = long ? texte.slice(0, texte.lastIndexOf(' ', LIMITE)) + '…' : texte;
+---
+
+<li>
+  <figure class="temoignage">
+    <Icone nom="citation" taille={28} class="temoignage__guillemet" />
+    <blockquote>
+      <p>
+        {typo(extrait)}
+        {long && lien && <> <a href={lien} rel="noopener" target="_blank">Lire la suite sur Google</a></>}
+      </p>
+    </blockquote>
+    <figcaption>
+      <strong>{auteur}</strong>
+      <span>
+        {note ? `${note}/5 · ` : ''}
+        {quand ? `${quand} · ` : ''}
+        {lien ? <a href={lien} rel="noopener" target="_blank">Voir sur Google</a> : 'Avis Google'}
+      </span>
+    </figcaption>
+  </figure>
+</li>

@@ -2,11 +2,19 @@
 import type { Bloc } from '../../lib/content';
 import { typo } from '../../lib/content';
 import Icone from '../Icone.astro';
+import AvisGoogleItem from './AvisGoogleItem.astro';
 import avisGoogleData from '../../data/avis-google.json';
 type Props = Extract<Bloc, { discriminant: 'temoignages' }>['value'];
-const { titre, style = 'bulle', items = [], avisGoogle = false } = Astro.props;
-// Avis Google récupérés au build (scripts/avis-google.mjs), affichés après les avis saisis.
-const avisGoogleAffiches = avisGoogle ? (avisGoogleData.avis ?? []).filter((a) => a.texte) : [];
+const { titre, style = 'bulle', items = [], avisGoogle = false, avisGoogleEnPremier = false, avisGoogleNoteMin, avisGoogleExclus } = Astro.props;
+// Avis Google récupérés au build (scripts/avis-google.mjs), filtrés selon les réglages du bloc.
+const exclus = (avisGoogleExclus ?? '').split('\n').map((l) => l.trim().toLowerCase()).filter(Boolean);
+const noteMin = avisGoogleNoteMin ?? 1;
+const avisGoogleAffiches = avisGoogle
+  ? (avisGoogleData.avis ?? []).filter(
+      (a) => a.texte && !exclus.includes(a.auteur.toLowerCase()) && (a.note ?? 5) >= noteMin,
+    )
+  : [];
+const lienGoogle = avisGoogleData.lien ?? '';
 // Un avis sans texte s'affiche comme un emplacement réservé (en attendant de vrais avis vérifiés).
 ---
 
@@ -14,6 +22,7 @@ const avisGoogleAffiches = avisGoogle ? (avisGoogleData.avis ?? []).filter((a) =
   <div class="conteneur">
     {titre && <h2 class="section__titre section__titre--souligne">{typo(titre)}</h2>}
     <ul class:list={['temoignages', `temoignages--${style}`]} role="list">
+      {avisGoogleEnPremier && avisGoogleAffiches.map((a) => <AvisGoogleItem {...a} lien={lienGoogle} />)}
       {
         items.map((t) =>
           t.citation ? (
@@ -44,26 +53,7 @@ const avisGoogleAffiches = avisGoogle ? (avisGoogleData.avis ?? []).filter((a) =
           ),
         )
       }
-      {
-        avisGoogleAffiches.map((a) => (
-          <li>
-            <figure class="temoignage">
-              <Icone nom="citation" taille={28} class="temoignage__guillemet" />
-              <blockquote>
-                <p>{typo(a.texte)}</p>
-              </blockquote>
-              <figcaption>
-                <strong>{a.auteur}</strong>
-                <span>
-                  {a.note ? `${a.note}/5 · ` : ''}
-                  {a.quand ? `${a.quand} · ` : ''}
-                  {avisGoogleData.lien ? <a href={avisGoogleData.lien} rel="noopener" target="_blank">Voir sur Google</a> : 'Avis Google'}
-                </span>
-              </figcaption>
-            </figure>
-          </li>
-        ))
-      }
+      {!avisGoogleEnPremier && avisGoogleAffiches.map((a) => <AvisGoogleItem {...a} lien={lienGoogle} />)}
     </ul>
   </div>
 </section>

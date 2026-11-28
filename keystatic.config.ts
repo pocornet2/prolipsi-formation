@@ -341,6 +341,20 @@ const blocs = (dossier: string) =>
             label: 'Ajouter les avis Google (récupérés automatiquement au déploiement)',
             defaultValue: false,
           }),
+          avisGoogleEnPremier: fields.checkbox({
+            label: 'Avis Google : afficher avant les avis saisis',
+            defaultValue: false,
+          }),
+          avisGoogleNoteMin: fields.integer({
+            label: 'Avis Google : note minimale (sur 5)',
+            description: 'Ex. 4 pour n’afficher que les avis 4 et 5 étoiles. Laisser vide pour tout afficher.',
+            validation: { min: 1, max: 5 },
+          }),
+          avisGoogleExclus: fields.text({
+            label: 'Avis Google : auteurs à masquer',
+            description: 'Un nom par ligne, tel qu’il apparaît sur Google.',
+            multiline: true,
+          }),
           items: fields.array(
             fields.object({
               citation: fields.text({ label: 'Avis', multiline: true }),
