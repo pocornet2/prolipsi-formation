@@ -152,6 +152,7 @@ blocs:
       avisGoogle: true
       avisGoogleEnPremier: false
       avisGoogleNoteMin: 4
+      avisGoogleDefilement: true
       items: []
   - discriminant: faq
     value:
