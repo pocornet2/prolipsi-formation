@@ -756,6 +756,20 @@ export default config({
   },
 
   singletons: {
+    importSessions: singleton({
+      label: 'Import des sessions (rapport d’activité)',
+      path: 'src/content/import-sessions/index',
+      format: { data: 'yaml' },
+      schema: {
+        rapport: fields.file({
+          label: 'Rapport d’activité (.xlsx)',
+          description: 'Téléversez le rapport puis enregistrez : les sessions à venir sont mises à jour automatiquement au déploiement.',
+          directory: 'src/data/rapport',
+          publicPath: '/rapport/',
+        }),
+      },
+    }),
+
     reglages: singleton({
       label: 'Coordonnées et réglages',
       path: 'src/content/reglages/',

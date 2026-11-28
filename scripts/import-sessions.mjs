@@ -5,7 +5,16 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import * as XLSX from 'xlsx';
 
-const SOURCE = 'src/data/sessions-rapport.xlsx';
+// Le rapport est envoyé depuis le back-office (Import des sessions) : le fichier désigné
+// dans src/content/import-sessions/index.yaml est lu dans src/data/rapport/.
+const CONFIG = 'src/content/import-sessions/index.yaml';
+const DOSSIER = 'src/data/rapport';
+const trouverRapport = () => {
+  if (!existsSync(CONFIG)) return null;
+  const nom = readFileSync(CONFIG, 'utf8').match(/([^\s'"\/]+\.xlsx)/i)?.[1];
+  return nom && existsSync(`${DOSSIER}/${nom}`) ? `${DOSSIER}/${nom}` : null;
+};
+const SOURCE = trouverRapport();
 const SORTIE = 'src/data/sessions.json';
 const CAPACITE = 10; // places par session (confirmé)
 const LIEU = 'Saint-Nazaire';
@@ -29,8 +38,8 @@ const nettoyer = (nom) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-if (!existsSync(SOURCE)) {
-  console.warn(`[sessions] ${SOURCE} absent : sessions non mises à jour.`);
+if (!SOURCE) {
+  console.warn('[sessions] Aucun rapport d’activité désigné dans « Import des sessions » : sessions non mises à jour.');
   process.exit(0);
 }
 
