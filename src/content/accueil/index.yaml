@@ -128,7 +128,7 @@ blocs:
       avis: []
       noteGoogleAuto: true
       avisGoogle: true
-      avisGoogleNombre: 4
+      avisGoogleNombre: 5
       avisGoogleNoteMin: 4
       titreSessions: Prochaines sessions de formation
       nombreSessions: 4
