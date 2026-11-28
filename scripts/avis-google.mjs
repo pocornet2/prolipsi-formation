@@ -1,7 +1,6 @@
 // Récupère les avis Google de la fiche de l'entreprise pendant le build.
 // Variables (à définir dans Cloudflare, en « Secret » pour la clé) :
 //   GOOGLE_PLACES_API_KEY : clé API Google Cloud (API Places activée)
-//   GOOGLE_PLACE_ID       : identifiant de la fiche Google Business Profile
 // Sans ces variables, ou en cas d'erreur, le fichier précédent est conservé
 // et le build continue : le site ne doit jamais échouer à cause des avis.
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -9,7 +8,9 @@ import { dirname } from 'node:path';
 
 const FICHIER = 'src/data/avis-google.json';
 const cle = process.env.GOOGLE_PLACES_API_KEY?.trim();
-const placeId = process.env.GOOGLE_PLACE_ID?.trim();
+// Identifiant public de la fiche (pas une donnée secrète) : valeur par défaut,
+// remplaçable par la variable GOOGLE_PLACE_ID si besoin.
+const placeId = (process.env.GOOGLE_PLACE_ID || 'ChIJKRSwUX5dBUgRY7TcBqx6bEA').trim();
 
 if (!cle || !placeId) {
   console.log('[avis-google] Variables absentes : avis Google non mis à jour.');
