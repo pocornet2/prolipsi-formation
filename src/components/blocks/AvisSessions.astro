@@ -2,9 +2,44 @@
 import type { Bloc } from '../../lib/content';
 import { typo, lien, getSessions } from '../../lib/content';
 import Icone from '../Icone.astro';
+import googleData from '../../data/avis-google.json';
 
 type Props = Extract<Bloc, { discriminant: 'avisSessions' }>['value'];
-const { titreAvis, note, nombreAvis, lienAvis, avis = [], titreSessions, nombreSessions, lienCalendrier } = Astro.props;
+const {
+  titreAvis,
+  note: noteSaisie,
+  nombreAvis: nombreSaisi,
+  lienAvis: lienSaisi,
+  avis = [],
+  avisGoogle = false,
+  avisGoogleNombre,
+  avisGoogleNoteMin,
+  avisGoogleExclus,
+  noteGoogleAuto = false,
+  titreSessions,
+  nombreSessions,
+  lienCalendrier,
+} = Astro.props;
+// Note, nombre d'avis et lien : soit saisis à la main, soit repris de la fiche Google (scripts/avis-google.mjs).
+const note = noteGoogleAuto && googleData.note ? String(googleData.note).replace('.', ',') : noteSaisie;
+const nombreAvis = noteGoogleAuto && googleData.nombre ? `Plus de ${googleData.nombre} avis sur Google` : nombreSaisi;
+const lienAvis = noteGoogleAuto && googleData.lien ? googleData.lien : lienSaisi;
+// Avis Google ajoutés après les avis saisis, filtrés comme dans les témoignages.
+const exclus = (avisGoogleExclus ?? '').split('\n').map((l) => l.trim().toLowerCase()).filter(Boolean);
+const googleAffiches = (
+  avisGoogle
+    ? (googleData.avis ?? []).filter(
+        (a) => a.texte && !exclus.includes(a.auteur.toLowerCase()) && (a.note ?? 5) >= (avisGoogleNoteMin ?? 1),
+      )
+    : []
+)
+  .slice(0, avisGoogleNombre ?? undefined)
+  .map((a) => ({
+    citation: a.texte.length > 280 ? a.texte.slice(0, a.texte.lastIndexOf(' ', 280)) + '…' : a.texte,
+    auteur: `${a.auteur} · avis Google`,
+    icone: 'entreprise',
+  }));
+const tousAvis = [...avis, ...googleAffiches];
 const sessions = await getSessions(nombreSessions ?? 4);
 
 const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -46,10 +81,10 @@ const etoilesPleines = Number.isFinite(valeurNote) ? Math.round(valeurNote) : 0;
         )
       }
       {
-        avis.length > 0 && (
+        tousAvis.length > 0 && (
           <div class="carrousel" data-carrousel>
             <ul class="carrousel__piste" role="list" data-piste tabindex="0" aria-label="Avis clients">
-              {avis.map((a) => (
+              {tousAvis.map((a) => (
                 <li class="avis__carte">
                   <figure>
                     <Icone nom="citation" taille={22} class="avis__guillemet" />
@@ -64,13 +99,13 @@ const etoilesPleines = Number.isFinite(valeurNote) ? Math.round(valeurNote) : 0;
                 </li>
               ))}
             </ul>
-            {avis.length > 2 && (
+            {tousAvis.length > 2 && (
               <div class="carrousel__nav">
                 <button type="button" class="carrousel__btn" data-prec aria-label="Avis précédents">
                   <Icone nom="precedent" taille={20} />
                 </button>
                 <span class="carrousel__points" data-points aria-hidden="true">
-                  {avis.map((_, i) => (
+                  {tousAvis.map((_, i) => (
                     <span class:list={['carrousel__point', { 'is-actif': i === 0 }]} />
                   ))}
                 </span>

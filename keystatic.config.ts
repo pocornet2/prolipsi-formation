@@ -500,6 +500,29 @@ const blocs = (dossier: string) =>
             }),
             { label: 'Avis', itemLabel: (p) => p.fields.auteur.value || 'Avis' },
           ),
+          noteGoogleAuto: fields.checkbox({
+            label: 'Note Google automatique (reprise de la fiche au déploiement)',
+            description: 'Si cochée, la note, le nombre d’avis et le lien remplacent les champs ci-dessus.',
+            defaultValue: false,
+          }),
+          avisGoogle: fields.checkbox({
+            label: 'Ajouter les avis Google (récupérés automatiquement au déploiement)',
+            defaultValue: false,
+          }),
+          avisGoogleNombre: fields.integer({
+            label: 'Avis Google : nombre affichés',
+            description: 'Laisser vide pour tous les afficher.',
+            validation: { min: 1, max: 5 },
+          }),
+          avisGoogleNoteMin: fields.integer({
+            label: 'Avis Google : note minimale (sur 5)',
+            validation: { min: 1, max: 5 },
+          }),
+          avisGoogleExclus: fields.text({
+            label: 'Avis Google : auteurs à masquer',
+            description: 'Un nom par ligne, tel qu’il apparaît sur Google.',
+            multiline: true,
+          }),
           titreSessions: fields.text({ label: 'Titre de la colonne sessions', defaultValue: 'Prochaines sessions de formation' }),
           nombreSessions: fields.integer({ label: 'Nombre de sessions affichées', defaultValue: 4 }),
           lienCalendrier: fields.object(
