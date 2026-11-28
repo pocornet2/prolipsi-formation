@@ -185,9 +185,11 @@ blocs:
     value:
       titre: Ce que disent nos clients
       style: guillemets
-      avisGoogle: false
-      avisGoogleEnPremier: false
-      avisGoogleDefilement: false
+      avisGoogle: true
+      avisGoogleEnPremier: true
+      avisGoogleNoteMin: 4
+      avisGoogleNombre: 5
+      avisGoogleDefilement: true
       items:
         - contexte: Audit de sécurité incendie
         - contexte: Accompagnement DUERP
