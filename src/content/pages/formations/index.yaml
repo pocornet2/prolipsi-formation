@@ -4,7 +4,7 @@ seo:
   description: >-
     Formation SST, MAC SST, incendie, évacuation, habilitation électrique et
     gestes et postures à La Baule et Saint-Nazaire, dans vos locaux ou en
-    inter-entreprises.
+    inter-entreprises
   noindex: false
 blocs:
   - discriminant: hero
