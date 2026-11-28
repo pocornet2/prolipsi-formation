@@ -12,8 +12,12 @@ const cle = process.env.GOOGLE_PLACES_API_KEY?.trim();
 // remplaçable par la variable GOOGLE_PLACE_ID si besoin.
 const placeId = (process.env.GOOGLE_PLACE_ID || 'ChIJKRSwUX5dBUgRY7TcBqx6bEA').trim();
 
-if (!cle || !placeId) {
-  console.log('[avis-google] Variables absentes : avis Google non mis à jour.');
+if (!cle) {
+  console.log('[avis-google] Variable GOOGLE_PLACES_API_KEY absente du build : avis Google non mis à jour.');
+  process.exit(0);
+}
+if (!placeId) {
+  console.log('[avis-google] Identifiant de fiche absent : avis Google non mis à jour.');
   process.exit(0);
 }
 
