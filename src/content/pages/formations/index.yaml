@@ -157,6 +157,9 @@ blocs:
         - citation: 'Test '
           auteur: Truc
           contexte: 'machin '
+        - citation: Bidule
+          auteur: 'truc '
+          contexte: Chose
   - discriminant: faq
     value:
       titre: Vos questions sur nos formations
