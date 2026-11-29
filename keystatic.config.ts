@@ -750,7 +750,7 @@ export default config({
     brand: { name: 'Espace de gestion' },
     navigation: {
       'Pages': ['accueil', 'pages', 'actualites'],
-      'Formations': ['formations', 'sessions'],
+      'Formations': ['formations', 'sessions', 'importSessions'],
       'Réglages': ['reglages', 'navigation'],
     },
   },
