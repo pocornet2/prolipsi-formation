@@ -545,6 +545,12 @@ const blocs = (dossier: string) =>
               image: imageField(dossier, 'Logo (fichier officiel)'),
               nom: fields.text({ label: 'Nom (texte alternatif)' }),
               lien: fields.text({ label: 'Lien (facultatif)' }),
+              document: fields.file({
+                label: 'Document à ouvrir au clic (image ou PDF, facultatif)',
+                description: 'Si rempli, le clic ouvre ce document dans un nouvel onglet (il prime sur le lien).',
+                directory: 'public/certificats',
+                publicPath: '/certificats/',
+              }),
             }),
             { label: 'Logos', itemLabel: (p) => p.fields.nom.value || 'Logo' },
           ),
