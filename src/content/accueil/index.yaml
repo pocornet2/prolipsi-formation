@@ -142,6 +142,7 @@ blocs:
       logos:
         - image: /src/assets/images/accueil/blocs/5/value/logos/0/image.jpg
           nom: Qualiopi
+          document: /certificats/blocs/5/value/logos/0/document.pdf
         - image: /src/assets/images/accueil/blocs/5/value/logos/1/image.png
           nom: SST
         - image: /src/assets/images/accueil/blocs/5/value/logos/2/image.jpg
