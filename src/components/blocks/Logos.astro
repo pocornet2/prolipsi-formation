@@ -18,7 +18,7 @@ const { titre, texte, logos = [] } = Astro.props;
       {
         logos.map((l) => {
           const img = resolveImage(l.image);
-          const visuel = img ? <Image src={img} alt={l.nom} height={64} class="logos__image" /> : <span class="logos__provisoire">{l.nom}</span>;
+          const visuel = img ? <Image src={img} alt={l.nom} height={300} class="logos__image" /> : <span class="logos__provisoire">{l.nom}</span>;
           return <li>{l.lien ? <a href={lien(l.lien)} rel="noopener" target="_blank">{visuel}</a> : visuel}</li>;
         })
       }
