@@ -87,28 +87,16 @@ export type AvisGoogle = {
 };
 export const avisGoogle = avisGoogleJson as AvisGoogle;
 
-// Sessions importées du rapport d'activité (scripts/import-sessions.mjs) : mises à jour au build.
-import sessionsImportees from '../data/sessions.json';
-export type Session = {
-  titre: string;
-  date: string;
-  lieu: string;
-  places: 'disponibles' | 'dernieres' | 'complet' | string;
-  placesRestantes?: number;
-  lien?: string;
-};
-
 export async function getSessions(nombre?: number) {
   const aujourdhui = new Date().toISOString().slice(0, 10);
-  const sessions = (sessionsImportees as Session[])
-    .filter((s) => s.date >= aujourdhui)
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .map((entry, i) => ({ slug: `${entry.date}-${i}`, entry }));
+  const sessions = (await reader.collections.sessions.all())
+    .filter((s) => s.entry.date && s.entry.date >= aujourdhui)
+    .sort((a, b) => (a.entry.date ?? '').localeCompare(b.entry.date ?? ''));
   return nombre ? sessions.slice(0, nombre) : sessions;
 }
 
 // Libellé des places : « 3 places restantes » si le nombre est connu, sinon le statut.
-export function libellePlaces(entry: Session) {
+export function libellePlaces(entry: { places?: string | null; placesRestantes?: number | null }) {
   const n = entry.placesRestantes;
   if (typeof n === 'number') {
     if (n === 0) return 'Complet';

@@ -750,7 +750,7 @@ export default config({
     brand: { name: 'Espace de gestion' },
     navigation: {
       'Pages': ['accueil', 'pages', 'actualites'],
-      'Formations': ['formations'],
+      'Formations': ['formations', 'sessions'],
       'Réglages': ['reglages', 'navigation'],
     },
   },
@@ -914,6 +914,34 @@ export default config({
   },
 
   collections: {
+    sessions: collection({
+      label: 'Sessions de formation',
+      slugField: 'titre',
+      path: 'src/content/sessions/*',
+      format: { data: 'yaml' },
+      columns: ['titre', 'date', 'lieu'],
+      schema: {
+        titre: fields.slug({ name: { label: 'Intitulé de la formation' } }),
+        date: fields.date({ label: 'Date', validation: { isRequired: true } }),
+        lieu: fields.text({ label: 'Lieu', defaultValue: 'Saint-Nazaire' }),
+        places: fields.select({
+          label: 'Disponibilité',
+          options: [
+            { label: 'Places disponibles', value: 'disponibles' },
+            { label: 'Dernières places', value: 'dernieres' },
+            { label: 'Complet', value: 'complet' },
+          ],
+          defaultValue: 'disponibles',
+        }),
+        placesRestantes: fields.integer({
+          label: 'Places restantes',
+          description: 'Mis à jour automatiquement par l’import du rapport.',
+          validation: { min: 0, max: 99 },
+        }),
+        lien: fields.text({ label: 'Lien vers la formation (facultatif)', description: 'Ex. /formations/sst/' }),
+      },
+    }),
+
     pages: collection({
       label: 'Pages',
       slugField: 'titre',

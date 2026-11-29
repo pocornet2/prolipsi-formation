@@ -1,0 +1,35 @@
+name: Import des sessions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/rapport/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Mettre à jour les sessions depuis le rapport
+        run: node scripts/import-sessions.mjs
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/sessions
+          if git diff --cached --quiet; then
+            echo "Aucun changement de sessions."
+          else
+            git commit -m "Sessions : mise à jour depuis le rapport d’activité"
+            git push
+          fi
