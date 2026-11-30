@@ -2,15 +2,13 @@ titre: Matériel
 seo:
   titre: Matériel de sécurité incendie et premiers secours · La Baule
   description: >-
-    Extincteurs, défibrillateurs, trousses de secours et signalétique à La Baule
-    et Saint-Nazaire, avec la formation de vos équipes. Sur devis.
+    Extincteurs, défibrillateurs, trousses de secours et signalétique en Loire
+    Altlantique et Bretagne, avec la formation de vos équipes. Sur devis.
   noindex: false
 blocs:
   - discriminant: hero
     value:
-      titre: >-
-        Matériel de sécurité incendie et de premiers secours à La Baule et
-        Saint-Nazaire
+      titre: Matériel de sécurité incendie et de premiers secours
       texte: >-
         Équipez vos locaux et préparez vos équipes à utiliser leur matériel de
         sécurité.
