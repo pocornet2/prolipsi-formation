@@ -98,7 +98,7 @@ blocs:
         fleche: false
       lien: {}
       lienSecondaire: {}
-      image: /src/assets/images/pages/materiel/blocs/3/value/image.jpg
+      image: /src/assets/images/pages/materiel/blocs/3/value/image.jpeg
       alt: >-
         Défibrillateur automatisé externe dans son boîtier mural avec
         signalétique DAE
