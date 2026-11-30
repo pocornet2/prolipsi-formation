@@ -260,7 +260,7 @@ blocs:
         Indiquez-nous vos locaux, les produits recherchés et les quantités
         souhaitées.
       variante: devis
-      zone: La Baule · Saint-Nazaire · Loire-Atlantique
+      zone: Saint-Nazaire · Nantes · Loire-Atlantique
       champProduits: Produits recherchés / quantités
       champNombre: false
       besoins: |-
