@@ -554,6 +554,14 @@ const blocs = (dossier: string) =>
             }),
             { label: 'Logos', itemLabel: (p) => p.fields.nom.value || 'Logo' },
           ),
+          espacement: fields.select({
+            label: 'Espacement autour du bloc',
+            options: [
+              { label: 'Normal', value: 'normal' },
+              { label: 'Resserré (centré entre les blocs voisins)', value: 'resserre' },
+            ],
+            defaultValue: 'normal',
+          }),
         }),
       },
       derniereActu: {

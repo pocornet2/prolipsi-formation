@@ -862,6 +862,11 @@ address {
 
 /* Titre à gauche, contenu à droite (logos, FAQ, actualité) */
 .colonnes__grille,
+.logos--resserre {
+  padding-top: 39px;
+  padding-bottom: 0;
+}
+
 .logos__grille {
   display: grid;
   gap: clamp(1.5rem, 4vw, 3rem);

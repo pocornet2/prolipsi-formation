@@ -5,10 +5,10 @@ import { typo, lien } from '../../lib/content';
 import { resolveImage } from '../../lib/images';
 
 type Props = Extract<Bloc, { discriminant: 'logos' }>['value'];
-const { titre, texte, logos = [] } = Astro.props;
+const { titre, texte, logos = [], espacement = 'normal' } = Astro.props;
 ---
 
-<section class="section section--serree logos">
+<section class:list={['section', 'section--serree', 'logos', espacement === 'resserre' && 'logos--resserre']}>
   <div class="conteneur logos__grille">
     <div>
       <h2 class="section__titre section__titre--souligne">{typo(titre)}</h2>

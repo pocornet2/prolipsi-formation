@@ -47,6 +47,7 @@ blocs:
   - discriminant: logos
     value:
       titre: Nos certifications
+      espacement: resserre
       texte: Des gages de qualité pour vous accompagner en toute confiance.
       logos:
         - image: /src/assets/images/accueil/blocs/5/value/logos/0/image.jpg
