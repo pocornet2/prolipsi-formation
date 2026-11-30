@@ -71,7 +71,7 @@ blocs:
         fleche: false
       lien: {}
       lienSecondaire: {}
-      image: /src/assets/images/pages/materiel/blocs/2/value/image.jpg
+      image: /src/assets/images/pages/materiel/blocs/2/value/image.jpeg
       alt: Extincteurs rouges de différentes tailles
       position: gauche
       fond: blanc
@@ -123,7 +123,7 @@ blocs:
         fleche: false
       lien: {}
       lienSecondaire: {}
-      image: /src/assets/images/pages/materiel/blocs/4/value/image.jpg
+      image: /src/assets/images/pages/materiel/blocs/4/value/image.jpeg
       alt: Trousse de secours ouverte et armoire à pharmacie murale
       position: gauche
       fond: blanc
@@ -148,7 +148,7 @@ blocs:
       lienSecondaire:
         libelle: Notre accompagnement sécurité incendie
         url: /conseil/
-      image: /src/assets/images/pages/materiel/blocs/5/value/image.jpg
+      image: /src/assets/images/pages/materiel/blocs/5/value/image.jpeg
       alt: >-
         Panneaux de sortie de secours et d’extincteur à côté d’un plan
         d’évacuation
@@ -260,7 +260,7 @@ blocs:
         Indiquez-nous vos locaux, les produits recherchés et les quantités
         souhaitées.
       variante: devis
-      zone: Saint-Nazaire · Nantes · Loire-Atlantique
+      zone: La Baule · Saint-Nazaire · Loire-Atlantique
       champProduits: Produits recherchés / quantités
       champNombre: false
       besoins: |-
