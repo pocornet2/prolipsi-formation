@@ -1,6 +1,6 @@
 titre: Conseil & prévention
 seo:
-  titre: Conseil en prévention incendie et DUERP
+  titre: 'Conseil en prévention incendie et DUERP dans le Grand Ouest '
   description: >-
     Commission de sécurité, notice incendie et accessibilité, DUERP : un
     accompagnement en prévention pour votre établissement.
@@ -8,9 +8,7 @@ seo:
 blocs:
   - discriminant: hero
     value:
-      titre: >-
-        Conseil en prévention incendie et sécurité au travail à La Baule et
-        Saint-Nazaire
+      titre: 'Conseil en prévention incendie et sécurité au travail '
       texte: >-
         Commission de sécurité, notice incendie, DUERP : un accompagnement
         adapté à votre établissement.
