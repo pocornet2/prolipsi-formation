@@ -52,6 +52,13 @@ blocs:
   - discriminant: cartes
     value:
       titre: Une équipe à votre écoute
+      intro: >-
+        PROLIPSI 360 s’appuie sur une équipe de formateurs qualifiés et
+        expérimentés, chacun spécialiste de son domaine. Ils adaptent leurs
+        formations au niveau des participants, à leur métier et aux situations
+        qu’ils rencontrent sur le terrain. Les exercices pratiques et les mises
+        en situation permettent à chacun d’acquérir des réflexes qu’il pourra
+        appliquer dans son environnement de travail.
       alignement: gauche
       style: simple
       cartes:
@@ -65,17 +72,6 @@ blocs:
         - icone: groupe
           titre: Mathilde
           texte: Gestion administrative et relation client.
-  - discriminant: texte
-    value:
-      titre: 'Une équipe de formateurs qualifiés et experimentés '
-      contenu: >
-        PROLIPSI 360 s’appuie sur une équipe de formateurs qualifiés et
-        expérimentés, chacun spécialiste de son domaine. Ils adaptent leurs
-        formations au niveau des participants, à leur métier et aux situations
-        qu’ils rencontrent sur le terrain. Les exercices pratiques et les mises
-        en situation permettent à chacun d’acquérir des réflexes qu’il pourra
-        appliquer dans son environnement de travail..
-      largeur: large
   - discriminant: texte
     value:
       titre: Notre centre de formation à Saint-Nazaire
