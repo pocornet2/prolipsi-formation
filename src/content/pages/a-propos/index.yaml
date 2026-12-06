@@ -77,6 +77,9 @@ blocs:
         appliquer dans son environnement de travail.
       alignement: gauche
       style: simple
+      note: >-
+        Acquérir des bons réflexes, les appliquer dans son environnement de
+        travail
       cartes:
         - icone: accompagnement
           titre: Tony Prodhomme
@@ -88,21 +91,6 @@ blocs:
         - icone: groupe
           titre: Mathilde
           texte: Assistante administrative et relation client.
-  - discriminant: texte
-    value:
-      titre: Notre centre de formation à Saint-Nazaire
-      contenu: >
-        Nous accueillons vos groupes dans nos locaux à Saint-Nazaire pour des
-        formations en santé et sécurité au travail. Nos formateurs privilégient
-        les exercices pratiques et les mises en situation.
-
-
-        **Saint-Nazaire, Loire-Atlantique**
-
-
-        [Calculer mon
-        itinéraire](https://www.google.com/maps/dir/?api=1&destination=1+rue+Thomas+Edison+44600+Saint-Nazaire)
-      largeur: large
   - discriminant: texteImage
     value:
       titre: Votre centre de formation
@@ -113,7 +101,7 @@ blocs:
 
 
         **Saint-Nazaire, Loire-Atlantique**
-      image: /src/assets/images/pages/a-propos/blocs/5/value/image.jpeg
+      image: /src/assets/images/pages/a-propos/blocs/4/value/image.jpeg
       position: droite
       bouton:
         libelle: Aller au centre de formation
