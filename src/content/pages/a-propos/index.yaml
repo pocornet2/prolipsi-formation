@@ -1,11 +1,111 @@
 titre: À propos
 seo:
-  description: 'Prolipsi Formation, organisme de formation et de conseil en prévention à La Baule et Saint-Nazaire.'
+  description: 'PROLIPSI 360 : conseil en prévention, formation professionnelle et matériel de sécurité, depuis Saint-Nazaire.'
   noindex: false
 blocs:
+  - discriminant: hero
+    value:
+      surtitre: ''
+      titre: PROLIPSI 360, la santé et la sécurité au travail
+      titreAccent: Anticiper aujourd’hui, protéger demain.
+      texte: Depuis Saint-Nazaire, nous accompagnons les entreprises, les collectivités et les ERP en Bretagne et dans les Pays de la Loire.
+      sousTexte: ''
+      lieu: ''
+      annotation: ''
+      disposition: droite
+      image: /src/assets/images/pages/a-propos/blocs/0/value/image.jpeg
+      alt: Salle de formation avec mannequin de réanimation, extincteur, trousse de secours et défibrillateur
+      illustration: ''
+      boutons: []
+  - discriminant: texte
+    value:
+      titre: De PROLIPSI Formation à PROLIPSI 360
+      contenu: |-
+        Créée en 2020, PROLIPSI Formation devient PROLIPSI 360. L’offre s’élargit : nous vous aidons à identifier vos risques, nous formons vos équipes et nous fournissons le matériel de sécurité adapté à vos besoins.
+      largeur: large
+  - discriminant: cartes
+    value:
+      surtitre: ''
+      titre: Trois expertises complémentaires
+      intro: ''
+      alignement: gauche
+      style: cartes
+      note: ''
+      cartes:
+        - image: ''
+          alt: ''
+          icone: liste
+          titre: Conseil en prévention
+          texte: Identifier les risques et définir les actions prioritaires.
+          lien: /conseil/
+          lienLibelle: Découvrir
+        - image: ''
+          alt: ''
+          icone: formation
+          titre: Formation professionnelle
+          texte: Former vos équipes aux gestes et aux consignes de sécurité.
+          lien: /formations/
+          lienLibelle: Découvrir
+        - image: ''
+          alt: ''
+          icone: extincteur
+          titre: Matériel de sécurité
+          texte: Vous équiper selon les besoins de votre établissement.
+          lien: /materiel/
+          lienLibelle: Découvrir
+  - discriminant: cartes
+    value:
+      surtitre: ''
+      titre: Une équipe à votre écoute
+      intro: ''
+      alignement: gauche
+      style: simple
+      note: ''
+      cartes:
+        - image: ''
+          alt: ''
+          icone: accompagnement
+          titre: Tony Prodhomme
+          texte: Fondateur et dirigeant. Plus de 25 ans comme sapeur-pompier professionnel au SDIS 49 et au SDIS 44.
+          lien: ''
+          lienLibelle: ''
+        - image: ''
+          alt: ''
+          icone: groupe
+          titre: Mathilde
+          texte: Gestion administrative et relation client.
+          lien: ''
+          lienLibelle: ''
   - discriminant: texte
     value:
       titre: ''
       contenu: |-
-        Contenu à venir : présentation de l’équipe.
-      largeur: etroite
+        **Nos formateurs privilégient la pratique et les mises en situation.**
+      largeur: large
+  - discriminant: texte
+    value:
+      titre: Notre centre de formation à Saint-Nazaire
+      contenu: |-
+        Nous accueillons vos groupes dans nos locaux à Saint-Nazaire pour des formations en santé et sécurité au travail. Nos formateurs privilégient les exercices pratiques et les mises en situation.
+
+        **Saint-Nazaire, Loire-Atlantique**
+
+        [Calculer mon itinéraire](https://www.google.com/maps/dir/?api=1&destination=1+rue+Thomas+Edison+44600+Saint-Nazaire)
+      largeur: large
+  - discriminant: coordonnees
+    value:
+      titre: Plan d’accès
+      zoneTexte: Nous intervenons à La Baule, Saint-Nazaire et en Loire-Atlantique.
+      carte: true
+  - discriminant: appel
+    value:
+      titre: Parlons de vos besoins en sécurité
+      texte: ''
+      style: bandeau
+      image: ''
+      pictos: []
+      boutons:
+        - libelle: Nous contacter
+          url: /contact/
+          style: principal
+          fleche: false
