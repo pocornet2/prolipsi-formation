@@ -23,10 +23,26 @@ blocs:
     value:
       titre: De PROLIPSI Formation à PROLIPSI 360
       contenu: >
-        Créée en 2020, PROLIPSI Formation devient PROLIPSI 360. L’offre
-        s’élargit : nous vous aidons à identifier vos risques, nous formons vos
+        En 2020, Tony Prodhomme fonde PROLIPSI Formation avec une conviction :
+        l’expérience de terrain des sapeurs-pompiers peut aider les entreprises
+        à mieux prévenir les risques et à préparer leurs équipes à réagir. Après
+        plus de 25 ans comme sapeur-pompier professionnel au sein des SDIS 49 et
+        44, il souhaite transmettre des gestes et des réflexes que chacun peut
+        appliquer dans son environnement de travail.
+
+
+        Aujourd’hui, **PROLIPSI Formation devient PROLIPSI 360**. L’offre
+        s’élargit pour vous accompagner de l’évaluation des risques au choix des
+        équipements. Nous vous aidons à définir vos priorités, nous formons vos
         équipes et nous fournissons le matériel de sécurité adapté à vos
         besoins.
+
+
+        **Expertise, proximité, pragmatisme et engagement** guident notre façon
+        de travailler. Nous prenons le temps de comprendre votre activité et vos
+        contraintes pour vous proposer des conseils applicables, des formations
+        ancrées dans vos situations de travail et des équipements adaptés à vos
+        locaux.
       largeur: large
   - discriminant: cartes
     value:
@@ -87,6 +103,31 @@ blocs:
         [Calculer mon
         itinéraire](https://www.google.com/maps/dir/?api=1&destination=1+rue+Thomas+Edison+44600+Saint-Nazaire)
       largeur: large
+  - discriminant: texteImage
+    value:
+      titre: Votre centre de formation
+      contenu: >
+        Nous accueillons vos groupes dans nos locaux à Saint-Nazaire pour des
+        formations en santé et sécurité au travail. Nos formateurs privilégient
+        les exercices pratiques et les mises en situation.
+
+
+        **Saint-Nazaire, Loire-Atlantique**
+      image: /src/assets/images/pages/a-propos/blocs/5/value/image.jpeg
+      position: droite
+      bouton:
+        libelle: Aller au centre de formation
+        url: >-
+          https://www.google.com/maps/dir/?api=1&destination=1+rue+Thomas+Edison+44600+Saint-Nazaire
+        style: principal
+        icone: deplacement
+        fleche: true
+      encadre:
+        icone: ''
+        bouton:
+          style: principal
+          icone: ''
+          fleche: false
   - discriminant: coordonnees
     value:
       titre: Plan d’accès
