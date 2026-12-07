@@ -11,17 +11,17 @@
     "deploy:cloudflare": "wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.2",
+    "@astrojs/cloudflare": "^14.4.10",
     "@astrojs/netlify": "^8.2.10",
     "@astrojs/react": "^7.1.0",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/figtree": "^5.3.0",
     "@fontsource/caveat": "^5.3.0",
     "@keystatic/astro": "^6.0.0",
     "@keystatic/core": "^0.6.9",
-    "@lucide/astro": "^1.61.0",
-    "@markdoc/markdoc": "^0.5.10",
-    "astro": "^7.4.1",
+    "@lucide/astro": "^1.87.0",
+    "@markdoc/markdoc": "^0.7.0",
+    "astro": "^7.4.14",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "xlsx": "^0.18.5"
@@ -34,6 +34,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.11",
     "typescript": "^6.0.3",
-    "wrangler": "^4.152.0"
+    "wrangler": "^4.171.0"
   }
 }
