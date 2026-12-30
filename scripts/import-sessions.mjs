@@ -10,6 +10,8 @@ const DOSSIER_RAPPORT = 'src/data/rapport';
 const DOSSIER_SESSIONS = 'src/content/sessions';
 const CAPACITE = 10; // places par session (confirmé)
 const LIEU = 'Saint-Nazaire';
+// Seules les sessions tenues à cette adresse sont importées (valeur exacte de « Lieu (adresse) » du rapport).
+const ADRESSE_RAPPORT = '1 rue Thomas Edison 44600 SAINT NAZAIRE';
 
 // Lien vers la fiche formation selon l'intitulé de la session. Sans correspondance : pas de lien.
 const FICHES = [
@@ -59,6 +61,7 @@ for (const l of lignes) {
   const serie = Number(l['Date de début de la session']);
   if (!Number.isFinite(serie) || serie <= 0) continue;
   if (String(l['Inter / Intra'] ?? '').trim().toLowerCase() !== 'inter') continue;
+  if (String(l['Lieu (adresse)'] ?? '').replace(/\s+/g, ' ').trim() !== ADRESSE_RAPPORT) continue;
   const date = new Date(Math.round((serie - 25569) * 86400 * 1000)).toISOString().slice(0, 10);
   if (date < aujourdhui) continue;
 
