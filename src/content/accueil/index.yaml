@@ -42,7 +42,7 @@ blocs:
           titre: Habilitation
           texte: Des formateurs sont habilités et expérimentés
         - icone: avis
-          titre: 4,8/5 sur Google
+          titre: 5/5 sur Google
           texte: Des entreprises nous font confiance
         - icone: localisation
           titre: Pays de la Loire et Bretagne
@@ -147,6 +147,7 @@ blocs:
           nom: SST
         - image: /src/assets/images/accueil/blocs/5/value/logos/2/image.jpg
           nom: CNPP
+      espacement: normal
   - discriminant: faq
     value:
       titre: Vos questions les plus fréquentes
