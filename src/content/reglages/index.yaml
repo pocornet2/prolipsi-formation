@@ -24,11 +24,9 @@ longitude: '-2.288372'
 typeEntreprise: ProfessionalService
 reseaux:
   - nom: LinkedIn
-    url: https://www.linkedin.com/
+    url: https://www.linkedin.com/company/prolipsi-360/
   - nom: Facebook
-    url: https://www.facebook.com/
-  - nom: YouTube
-    url: https://www.youtube.com/
+    url: https://www.facebook.com/p/Prolipsi-360-61551578223960/
 formulaire:
   merci: >-
     Merci, votre demande est bien partie. Nous vous répondons sous 48 heures
