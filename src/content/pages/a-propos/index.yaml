@@ -114,7 +114,7 @@ blocs:
 
 
         **Saint-Nazaire, Loire-Atlantique**
-      image: /src/assets/images/pages/a-propos/blocs/4/value/image.jpeg
+      image: /src/assets/images/pages/a-propos/blocs/4/value/image.jpg
       position: droite
       bouton:
         libelle: Aller au centre de formation
